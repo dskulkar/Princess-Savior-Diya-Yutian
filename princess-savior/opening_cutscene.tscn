@@ -1,29 +1,100 @@
 [gd_scene format=3 uid="uid://d28puayv6s16m"]
 
-[ext_resource type="Texture2D" uid="uid://pt5i1unnhls4" path="res://Art/dragon breathing fire1.png" id="2_68hdd"]
+[ext_resource type="Script" uid="uid://lnig3rbsffny" path="res://opening_cutscene.gd" id="1_ijp81"]
 [ext_resource type="Texture2D" uid="uid://c67rgu05fm6cy" path="res://Art/Crown.png" id="2_ufc1a"]
-[ext_resource type="Texture2D" uid="uid://id1mexdwqeo3" path="res://Art/dragon breathing fire2.png" id="3_vmcxx"]
+[ext_resource type="Texture2D" uid="uid://cx4pykheh46c5" path="res://Art/dragon walking1.png" id="2_vmcxx"]
+[ext_resource type="Texture2D" uid="uid://dtjlxdm4842la" path="res://Art/dragon walking2.png" id="3_ijp81"]
+[ext_resource type="Texture2D" uid="uid://b5itkgb564wnh" path="res://Art/dragon walking3.png" id="4_vah3h"]
+[ext_resource type="Texture2D" uid="uid://orq6vlwyksoi" path="res://Art/dragon walking4.png" id="5_j1kcy"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_tcxjo"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_tgmtb"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_68hdd")
+"texture": ExtResource("2_vmcxx")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_vmcxx")
+"texture": ExtResource("3_ijp81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vah3h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_j1kcy")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 6.0
 }]
 
+[sub_resource type="Animation" id="Animation_22m7d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dragon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(101, 446)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crown:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(544, 432)]
+}
+
+[sub_resource type="Animation" id="Animation_1c3wt"]
+resource_name = "dragon_steal_crown"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dragon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(101, 446), Vector2(531, 446), Vector2(1127, 446)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crown:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 1.4666667, 4.9333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(544, 432), Vector2(544, 432), Vector2(1145, 432)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s1cif"]
+_data = {
+&"RESET": SubResource("Animation_22m7d"),
+&"dragon_steal_crown": SubResource("Animation_1c3wt")
+}
+
 [node name="OpeningCutscene" type="Node2D" unique_id=1151717786]
+script = ExtResource("1_ijp81")
 
 [node name="ackground" type="Sprite2D" parent="." unique_id=2090741073]
 
 [node name="Crown" type="Sprite2D" parent="." unique_id=1511563200]
-position = Vector2(570, 350)
+position = Vector2(544, 432)
 scale = Vector2(2.1093752, 2.0625)
 texture = ExtResource("2_ufc1a")
 
@@ -32,14 +103,22 @@ offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="SkipButton" type="Button" parent="." unique_id=1497911656]
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 1028.0
+offset_top = 5.0
+offset_right = 1144.0
+offset_bottom = 55.0
+text = "Skip"
 
 [node name="Dragon" type="AnimatedSprite2D" parent="." unique_id=2036532629]
-sprite_frames = SubResource("SpriteFrames_tcxjo")
-frame = 1
-frame_progress = 0.8524399
+position = Vector2(101, 446)
+sprite_frames = SubResource("SpriteFrames_tgmtb")
+autoplay = "default"
+frame_progress = 0.8702943
 
 [node name="Letter" type="Sprite2D" parent="." unique_id=535370369]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=693021216]
+libraries/ = SubResource("AnimationLibrary_s1cif")
+autoplay = &"dragon_steal_crown"
+
+[connection signal="pressed" from="SkipButton" to="." method="_on_skip_button_pressed"]

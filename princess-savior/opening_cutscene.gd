@@ -1,32 +1,38 @@
 
 extends Node2D
 
-@onready var crown: Sprite2D = $Crown
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var skip_button: Button = $SkipButton
+
+var is_changing_scene: bool = false
+
+const LEVEL_1_PATH: String = "res://level_1.tscn"
 
 
 func _ready() -> void:
-	play_crown_animation()
+	skip_button.pressed.connect(_on_skip_button_pressed)
 
-
-func play_crown_animation() -> void:
-	crown.position = Vector2(570, 350)
-	crown.visible = true
-
-	await get_tree().create_timer(1.0).timeout
-
-	var tween = create_tween()
-
-	tween.tween_property(
-		crown,
-		"position",
-		Vector2(900, 100),
-		2.0
+	animation_player.animation_finished.connect(
+		_on_animation_finished
 	)
 
-	await tween.finished
-
-	crown.visible = false
+	animation_player.play("dragon_steal_crown")
 
 
 func _on_skip_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://level_1.tscn")
+	go_to_level_1()
+
+
+func _on_animation_finished(anim_name: StringName) -> void:
+	if anim_name == &"dragon_steal_crown":
+		go_to_level_1()
+
+
+func go_to_level_1() -> void:
+	if is_changing_scene:
+		return
+
+	is_changing_scene = true
+	animation_player.stop()
+
+	get_tree().change_scene_to_file(LEVEL_1_PATH)
