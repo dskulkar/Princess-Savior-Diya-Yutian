@@ -1,11 +1,31 @@
-[gd_scene format=3 uid="uid://d28puayv6s16m"]
+[gd_scene format=4 uid="uid://d28puayv6s16m"]
 
 [ext_resource type="Script" uid="uid://lnig3rbsffny" path="res://opening_cutscene.gd" id="1_ijp81"]
 [ext_resource type="Texture2D" uid="uid://c67rgu05fm6cy" path="res://Art/Crown.png" id="2_ufc1a"]
+[ext_resource type="Texture2D" uid="uid://c0po5t1x1gnba" path="res://Art/background-level1.png" id="2_vah3h"]
 [ext_resource type="Texture2D" uid="uid://cx4pykheh46c5" path="res://Art/dragon walking1.png" id="2_vmcxx"]
 [ext_resource type="Texture2D" uid="uid://dtjlxdm4842la" path="res://Art/dragon walking2.png" id="3_ijp81"]
 [ext_resource type="Texture2D" uid="uid://b5itkgb564wnh" path="res://Art/dragon walking3.png" id="4_vah3h"]
 [ext_resource type="Texture2D" uid="uid://orq6vlwyksoi" path="res://Art/dragon walking4.png" id="5_j1kcy"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j1kcy"]
+texture = ExtResource("2_vah3h")
+texture_region_size = Vector2i(9, 9)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+2:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_22m7d"]
+tile_size = Vector2i(9, 9)
+sources/0 = SubResource("TileSetAtlasSource_j1kcy")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tgmtb"]
 animations = [{
@@ -53,6 +73,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(544, 432)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StoryText:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Once upon a time, a princess lived in a peaceful kingdom..."]
+}
 
 [sub_resource type="Animation" id="Animation_1c3wt"]
 resource_name = "dragon_steal_crown"
@@ -81,6 +113,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(544, 432), Vector2(544, 432), Vector2(1145, 432)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StoryText:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 1.5, 3.0333333, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["Once upon a time, a princess lived in a peaceful kingdom...", "But one day, a dragon stole her precious crown!", "The dragon escaped with the crown!", "The princess must get her crown back!"]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_s1cif"]
 _data = {
@@ -91,6 +135,11 @@ _data = {
 [node name="OpeningCutscene" type="Node2D" unique_id=1151717786]
 script = ExtResource("1_ijp81")
 
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1210051535]
+scale = Vector2(10, 10)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAAAAAAAAAADAAAAAAABAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAABAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAABAAAAAAAKAAAAAAAAAAAAAAALAAAAAAABAAAAAAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAACAAEAAAAAAAEAAAADAAEAAAABAAEAAAAEAAEAAAAAAAEAAAAFAAEAAAAAAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAABAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAABAAAAAAALAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAABAAAAAAACAAIAAAAAAAAAAAADAAIAAAABAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAABAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAABAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAABAAAAAAAKAAIAAAAAAAAAAAALAAIAAAABAAAAAAAAAAMAAAAAAAEAAAABAAMAAAABAAEAAAACAAMAAAAAAAEAAAADAAMAAAABAAEAAAAEAAMAAAAAAAEAAAAFAAMAAAABAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAABAAEAAAAIAAMAAAAAAAEAAAAJAAMAAAABAAEAAAAKAAMAAAAAAAEAAAALAAMAAAABAAEAAAAMAAAAAAAAAAAAAAAMAAEAAAABAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAABAAAAAAAAAAQAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAAAAAAAAAADAAQAAAABAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAABAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAABAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAABAAAAAAAKAAQAAAAAAAAAAAALAAQAAAABAAAAAAAMAAQAAAAAAAAAAAAAAAUAAAAAAAEAAAABAAUAAAABAAEAAAACAAUAAAAAAAEAAAADAAUAAAABAAEAAAAEAAUAAAAAAAEAAAAFAAUAAAABAAEAAAAGAAUAAAAAAAEAAAAHAAUAAAABAAEAAAAIAAUAAAAAAAEAAAAJAAUAAAABAAEAAAAKAAUAAAAAAAEAAAALAAUAAAABAAEAAAAMAAUAAAAAAAEAAAAAAAYAAAAAAAAAAAABAAYAAAABAAAAAAACAAYAAAAAAAAAAAADAAYAAAABAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAABAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAABAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAABAAAAAAAKAAYAAAAAAAAAAAALAAYAAAABAAAAAAAMAAYAAAAAAAAAAAAAAAcAAAAAAAEAAAABAAcAAAABAAEAAAACAAcAAAAAAAEAAAADAAcAAAABAAEAAAAEAAcAAAAAAAEAAAAFAAcAAAABAAEAAAAGAAcAAAAAAAEAAAAHAAcAAAABAAEAAAAIAAcAAAAAAAEAAAAJAAcAAAABAAEAAAAKAAcAAAAAAAEAAAALAAcAAAABAAEAAAAMAAcAAAAAAAEAAAA=")
+tile_set = SubResource("TileSet_22m7d")
+
 [node name="ackground" type="Sprite2D" parent="." unique_id=2090741073]
 
 [node name="Crown" type="Sprite2D" parent="." unique_id=1511563200]
@@ -99,8 +148,12 @@ scale = Vector2(2.1093752, 2.0625)
 texture = ExtResource("2_ufc1a")
 
 [node name="StoryText" type="Label" parent="." unique_id=2085436350]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 116.0
+offset_top = 119.0
+offset_right = 1085.0
+offset_bottom = 249.0
+theme_override_font_sizes/font_size = 32
+text = "Once upon a time, a princess lived in a peaceful kingdom..."
 
 [node name="SkipButton" type="Button" parent="." unique_id=1497911656]
 offset_left = 1028.0
@@ -113,7 +166,8 @@ text = "Skip"
 position = Vector2(101, 446)
 sprite_frames = SubResource("SpriteFrames_tgmtb")
 autoplay = "default"
-frame_progress = 0.8702943
+frame = 2
+frame_progress = 0.3320972
 
 [node name="Letter" type="Sprite2D" parent="." unique_id=535370369]
 
