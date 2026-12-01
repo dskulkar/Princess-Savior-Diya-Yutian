@@ -9,7 +9,7 @@
 [ext_resource type="Shader" uid="uid://cs66q412bj3dh" path="res://level_1.gdshader" id="5_j7kpp"]
 [ext_resource type="Texture2D" uid="uid://c55ocykhhgvd5" path="res://Art/box-open.png" id="6_5rr72"]
 [ext_resource type="Texture2D" uid="uid://da6tlvqkyo1xt" path="res://Art/diamond.png" id="9_gyffv"]
-[ext_resource type="Script" uid="uid://ro4a8lhdhu2" path="res://area_2d.gd" id="10_1pe0h"]
+[ext_resource type="Script" uid="uid://ro4a8lhdhu2" path="res://level_3-diamond.gd" id="10_1pe0h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ihfcg"]
 texture = ExtResource("2_hn12h")

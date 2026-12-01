@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://dohasd8p1cbn7" path="res://Art/candle_blue.png" id="4_6p2dc"]
 [ext_resource type="Texture2D" uid="uid://yxuhcultxh65" path="res://Art/candle_green.png" id="6_6p2dc"]
 [ext_resource type="Texture2D" uid="uid://ck1pwuimi48ub" path="res://Art/candle_purple.png" id="7_fmu3g"]
+[ext_resource type="Script" uid="uid://ro4a8lhdhu2" path="res://level_3-diamond.gd" id="8_liaj6"]
+[ext_resource type="Texture2D" uid="uid://da6tlvqkyo1xt" path="res://Art/diamond.png" id="9_b60u5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fmu3g"]
 texture = ExtResource("1_j8bo8")
@@ -37,6 +39,9 @@ gradient = SubResource("Gradient_liaj6")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kmy7e"]
+radius = 20.059692
 
 [node name="level_3" type="Node2D" unique_id=1952812213]
 script = ExtResource("1_1jdk1")
@@ -140,3 +145,18 @@ layout_mode = 2
 
 [node name="FeedbackLabel" type="Label" parent="CanvasLayer/PuzzlePanel/VBoxContainer" unique_id=760542194]
 layout_mode = 2
+
+[node name="Diamond" type="Area2D" parent="." unique_id=1116484354]
+position = Vector2(1105, 65)
+scale = Vector2(2.0937505, 1.7499998)
+script = ExtResource("8_liaj6")
+
+[node name="goal" type="CollisionShape2D" parent="Diamond" unique_id=1490592019]
+position = Vector2(-7.1641846, 0)
+shape = SubResource("CircleShape2D_kmy7e")
+
+[node name="diamond" type="Sprite2D" parent="Diamond" unique_id=1781003861]
+position = Vector2(-2.3880615, -1.1428576)
+texture = ExtResource("9_b60u5")
+
+[connection signal="body_entered" from="Diamond" to="Diamond" method="_on_body_entered"]
