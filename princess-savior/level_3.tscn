@@ -1,0 +1,142 @@
+[gd_scene format=4 uid="uid://bx015dpustiiv"]
+
+[ext_resource type="Script" uid="uid://v6c142atqc6f" path="res://level_3.gd" id="1_1jdk1"]
+[ext_resource type="PackedScene" uid="uid://b2udgngdmqpxi" path="res://player.tscn" id="1_ayd5w"]
+[ext_resource type="Texture2D" uid="uid://c0po5t1x1gnba" path="res://Art/background-level1.png" id="1_j8bo8"]
+[ext_resource type="Script" uid="uid://bhww33vp6b3ha" path="res://blue_candle.gd" id="3_1jdk1"]
+[ext_resource type="Texture2D" uid="uid://dohasd8p1cbn7" path="res://Art/candle_blue.png" id="4_6p2dc"]
+[ext_resource type="Texture2D" uid="uid://yxuhcultxh65" path="res://Art/candle_green.png" id="6_6p2dc"]
+[ext_resource type="Texture2D" uid="uid://ck1pwuimi48ub" path="res://Art/candle_purple.png" id="7_fmu3g"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fmu3g"]
+texture = ExtResource("1_j8bo8")
+texture_region_size = Vector2i(9, 9)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+2:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_7ds5r"]
+tile_size = Vector2i(9, 9)
+sources/0 = SubResource("TileSetAtlasSource_fmu3g")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1jdk1"]
+size = Vector2(157, 165)
+
+[sub_resource type="Gradient" id="Gradient_liaj6"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tcxjo"]
+gradient = SubResource("Gradient_liaj6")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="level_3" type="Node2D" unique_id=1952812213]
+script = ExtResource("1_1jdk1")
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=234242372]
+scale = Vector2(10, 10)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAAAAAAAAAADAAAAAAABAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAABAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAABAAAAAAAKAAAAAAAAAAAAAAALAAAAAAABAAAAAAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAACAAEAAAAAAAEAAAADAAEAAAABAAEAAAAEAAEAAAAAAAEAAAAFAAEAAAAAAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAABAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAABAAAAAAALAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAABAAAAAAACAAIAAAAAAAAAAAADAAIAAAABAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAABAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAABAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAABAAAAAAAKAAIAAAAAAAAAAAALAAIAAAABAAAAAAAAAAMAAAAAAAEAAAABAAMAAAABAAEAAAACAAMAAAAAAAEAAAADAAMAAAABAAEAAAAEAAMAAAAAAAEAAAAFAAMAAAABAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAABAAEAAAAIAAMAAAAAAAEAAAAJAAMAAAABAAEAAAAKAAMAAAAAAAEAAAALAAMAAAABAAEAAAAMAAAAAAAAAAAAAAAMAAEAAAABAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAABAAAAAAAAAAQAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAAAAAAAAAADAAQAAAABAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAABAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAABAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAABAAAAAAAKAAQAAAAAAAAAAAALAAQAAAABAAAAAAAMAAQAAAAAAAAAAAAAAAUAAAAAAAEAAAABAAUAAAABAAEAAAACAAUAAAAAAAEAAAADAAUAAAABAAEAAAAEAAUAAAAAAAEAAAAFAAUAAAABAAEAAAAGAAUAAAAAAAEAAAAHAAUAAAABAAEAAAAIAAUAAAAAAAEAAAAJAAUAAAABAAEAAAAKAAUAAAAAAAEAAAALAAUAAAABAAEAAAAMAAUAAAAAAAEAAAAAAAYAAAAAAAAAAAABAAYAAAABAAAAAAACAAYAAAAAAAAAAAADAAYAAAABAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAABAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAABAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAABAAAAAAAKAAYAAAAAAAAAAAALAAYAAAABAAAAAAAMAAYAAAAAAAAAAAAAAAcAAAAAAAEAAAABAAcAAAABAAEAAAACAAcAAAAAAAEAAAADAAcAAAABAAEAAAAEAAcAAAAAAAEAAAAFAAcAAAABAAEAAAAGAAcAAAAAAAEAAAAHAAcAAAABAAEAAAAIAAcAAAAAAAEAAAAJAAcAAAABAAEAAAAKAAcAAAAAAAEAAAALAAcAAAABAAEAAAAMAAcAAAAAAAEAAAA=")
+tile_set = SubResource("TileSet_7ds5r")
+
+[node name="princess" parent="." unique_id=2114977263 instance=ExtResource("1_ayd5w")]
+position = Vector2(118, 113)
+
+[node name="BlueCandle" type="Area2D" parent="." unique_id=447215757]
+position = Vector2(69, 319)
+script = ExtResource("3_1jdk1")
+
+[node name="Sprite2D" type="Sprite2D" parent="BlueCandle" unique_id=103939766]
+position = Vector2(95, 235)
+scale = Vector2(3.765625, 2.3749998)
+texture = ExtResource("4_6p2dc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlueCandle" unique_id=2085262763]
+position = Vector2(53, 226)
+shape = SubResource("RectangleShape2D_1jdk1")
+
+[node name="Flame" type="Sprite2D" parent="BlueCandle" unique_id=2062611674]
+
+[node name="CandleLight" type="PointLight2D" parent="BlueCandle" unique_id=811608771]
+position = Vector2(142.5, 512)
+scale = Vector2(0.546875, 0.46874928)
+texture = SubResource("GradientTexture2D_tcxjo")
+
+[node name="Glow" type="Sprite2D" parent="BlueCandle" unique_id=1911429737]
+
+[node name="GreenCandle" type="Area2D" parent="." unique_id=1565104203]
+position = Vector2(69, 319)
+script = ExtResource("3_1jdk1")
+candle_id = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="GreenCandle" unique_id=450029776]
+position = Vector2(1005.00006, 230)
+scale = Vector2(3.765625, 2.3749998)
+texture = ExtResource("6_6p2dc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GreenCandle" unique_id=1411561076]
+position = Vector2(952, 231)
+shape = SubResource("RectangleShape2D_1jdk1")
+
+[node name="Flame" type="Sprite2D" parent="GreenCandle" unique_id=559097881]
+
+[node name="CandleLight" type="PointLight2D" parent="GreenCandle" unique_id=681872218]
+position = Vector2(142.5, 512)
+scale = Vector2(0.546875, 0.46874928)
+texture = SubResource("GradientTexture2D_tcxjo")
+
+[node name="Glow" type="Sprite2D" parent="GreenCandle" unique_id=1279472781]
+
+[node name="PurpleCandle" type="Area2D" parent="." unique_id=1026655770]
+position = Vector2(69, 319)
+script = ExtResource("3_1jdk1")
+candle_id = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="PurpleCandle" unique_id=1852870429]
+position = Vector2(489.00006, 87)
+scale = Vector2(3.765625, 2.3749998)
+texture = ExtResource("7_fmu3g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PurpleCandle" unique_id=425488547]
+position = Vector2(443, 95)
+shape = SubResource("RectangleShape2D_1jdk1")
+
+[node name="Flame" type="Sprite2D" parent="PurpleCandle" unique_id=604829085]
+
+[node name="CandleLight" type="PointLight2D" parent="PurpleCandle" unique_id=1231288613]
+position = Vector2(142.5, 512)
+scale = Vector2(0.546875, 0.46874928)
+texture = SubResource("GradientTexture2D_tcxjo")
+
+[node name="Glow" type="Sprite2D" parent="PurpleCandle" unique_id=1274042216]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=459443187]
+
+[node name="PuzzlePanel" type="PanelContainer" parent="CanvasLayer" unique_id=1528891635]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PuzzlePanel" unique_id=1527891407]
+layout_mode = 2
+
+[node name="QuestionLabel" type="Label" parent="CanvasLayer/PuzzlePanel/VBoxContainer" unique_id=679501551]
+layout_mode = 2
+
+[node name="AnswerA" type="Button" parent="CanvasLayer/PuzzlePanel/VBoxContainer" unique_id=479995041]
+layout_mode = 2
+
+[node name="AnswerB" type="Button" parent="CanvasLayer/PuzzlePanel/VBoxContainer" unique_id=986137406]
+layout_mode = 2
+
+[node name="AnswerC" type="Button" parent="CanvasLayer/PuzzlePanel/VBoxContainer" unique_id=746389306]
+layout_mode = 2
+
+[node name="FeedbackLabel" type="Label" parent="CanvasLayer/PuzzlePanel/VBoxContainer" unique_id=760542194]
+layout_mode = 2
