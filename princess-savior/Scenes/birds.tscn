@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c3yiiol3xsu7"]
+
+[ext_resource type="Texture2D" uid="uid://bpoj2lkdu1m4h" path="res://Art/birds1.png" id="1_f178x"]
+[ext_resource type="Script" uid="uid://diqjgkrqgxe6o" path="res://Scenes/birds.gd" id="1_xccdp"]
+[ext_resource type="Texture2D" uid="uid://c14iu3t3mkmf8" path="res://Art/birds2.png" id="2_xccdp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kfubk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_f178x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_xccdp")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kfubk"]
+radius = 35.014282
+
+[node name="Birds" type="CharacterBody2D" unique_id=742283175]
+script = ExtResource("1_xccdp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1750883595]
+position = Vector2(175, 253)
+sprite_frames = SubResource("SpriteFrames_kfubk")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2049120373]
+position = Vector2(129, 242)
+shape = SubResource("CircleShape2D_kfubk")
