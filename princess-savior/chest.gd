@@ -89,6 +89,8 @@ func collect_wand() -> void:
 	wand_collected = true
 	wand_ready = false
 
+#save wand to scene tree
+	get_tree().set_meta("has_wand", true)
 	# Hide wand after collection
 	wand.visible = false
 	wand.remove_from_group("wands")
