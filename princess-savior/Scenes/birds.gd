@@ -1,11 +1,11 @@
 extends CharacterBody2D
 
-@export var speed: float = 180.0
+@export var speed: float = 80.0
 var player: Node2D = null
 
 func _ready()->void:
 	player = get_tree().get_first_node_in_group("player")
-	
+	print("Bird ready! Player found: ", player, " |Speed:", speed)
 func _physics_process(delta: float)->void:
 	if is_instance_valid(player):
 		var direction: Vector2 = global_position.direction_to(player.global_position)
