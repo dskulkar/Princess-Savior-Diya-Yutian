@@ -19,7 +19,7 @@ scale = Vector2(5.1125007, 5.044444)
 texture = ExtResource("2_i7f56")
 
 [node name="princess" parent="." unique_id=2114977263 instance=ExtResource("3_552vg")]
-position = Vector2(155, 316)
+position = Vector2(100, 341)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=84522699]
 position = Vector2(-13, -8)
