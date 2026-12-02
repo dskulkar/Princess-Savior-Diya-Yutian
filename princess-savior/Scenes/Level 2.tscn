@@ -14,7 +14,7 @@ radius = 20.059692
 script = ExtResource("1_552vg")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1037294028]
-position = Vector2(550, 319)
+position = Vector2(521, 340)
 scale = Vector2(5.1125007, 5.044444)
 texture = ExtResource("2_i7f56")
 
@@ -22,7 +22,6 @@ texture = ExtResource("2_i7f56")
 position = Vector2(100, 341)
 
 [node name="Wand" parent="princess" index="2" unique_id=695461193]
-visible = true
 position = Vector2(45, 1.9999973)
 scale = Vector2(0.45312506, 0.47777814)
 
