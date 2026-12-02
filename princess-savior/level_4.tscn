@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://dhs4nps4t71l1" path="res://level_4.gd" id="1_5pu08"]
 [ext_resource type="Texture2D" uid="uid://b0obi4dgoqksa" path="res://Art/Level 2.png" id="2_xcfcc"]
 [ext_resource type="PackedScene" uid="uid://b2udgngdmqpxi" path="res://player.tscn" id="3_48hld"]
+[ext_resource type="Texture2D" uid="uid://c232llfwlhi54" path="res://Art/GreenDiamond.png" id="4_aqy51"]
+[ext_resource type="Texture2D" uid="uid://02a4m11c584n" path="res://Art/BlueDiamond.png" id="5_s24i2"]
+[ext_resource type="Texture2D" uid="uid://cdvjugyyl0jtr" path="res://Art/PinkDiamond.png" id="6_66w8i"]
+[ext_resource type="Texture2D" uid="uid://v201fhsn7hnd" path="res://Art/YellowDiamond.png" id="7_80qnk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcxjo"]
+size = Vector2(98, 106)
 
 [node name="level_4" type="Node2D" unique_id=1316185819]
 script = ExtResource("1_5pu08")
@@ -14,3 +21,58 @@ texture = ExtResource("2_xcfcc")
 
 [node name="princess" parent="." unique_id=2114977263 instance=ExtResource("3_48hld")]
 position = Vector2(338, 276)
+
+[node name="GreenDiamond" type="Area2D" parent="." unique_id=305680824]
+
+[node name="Sprite2D" type="Sprite2D" parent="GreenDiamond" unique_id=1673030708]
+position = Vector2(195, 488)
+scale = Vector2(3.1484377, 2.8281255)
+texture = ExtResource("4_aqy51")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GreenDiamond" unique_id=24689703]
+position = Vector2(195, 490)
+shape = SubResource("RectangleShape2D_tcxjo")
+
+[node name="BlueDiamond" type="Area2D" parent="." unique_id=192116406]
+
+[node name="Sprite2D" type="Sprite2D" parent="BlueDiamond" unique_id=1122499426]
+position = Vector2(894.125, 547.75)
+scale = Vector2(3.0898454, 2.726563)
+texture = ExtResource("5_s24i2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlueDiamond" unique_id=1012387033]
+position = Vector2(872, 505)
+shape = SubResource("RectangleShape2D_tcxjo")
+
+[node name="PinkDiamond" type="Area2D" parent="." unique_id=496985519]
+
+[node name="Sprite2D" type="Sprite2D" parent="PinkDiamond" unique_id=584715281]
+position = Vector2(528.875, 498.75)
+scale = Vector2(3.121094, 2.648438)
+texture = ExtResource("6_66w8i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PinkDiamond" unique_id=1747669644]
+position = Vector2(526, 523)
+shape = SubResource("RectangleShape2D_tcxjo")
+
+[node name="YellowDiamond" type="Area2D" parent="." unique_id=1733583269]
+
+[node name="Sprite2D" type="Sprite2D" parent="YellowDiamond" unique_id=1679037304]
+position = Vector2(153.99998, 174)
+scale = Vector2(3.1484377, 2.8281255)
+texture = ExtResource("7_80qnk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YellowDiamond" unique_id=852797903]
+position = Vector2(156, 167)
+shape = SubResource("RectangleShape2D_tcxjo")
+
+[node name="GreenDiamond2" type="Area2D" parent="." unique_id=1651769270]
+
+[node name="Sprite2D" type="Sprite2D" parent="GreenDiamond2" unique_id=1447114617]
+position = Vector2(704.00006, 362)
+scale = Vector2(3.1484377, 2.8281255)
+texture = ExtResource("4_aqy51")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GreenDiamond2" unique_id=1596383515]
+position = Vector2(698, 365)
+shape = SubResource("RectangleShape2D_tcxjo")
