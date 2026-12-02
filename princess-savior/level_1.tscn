@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://da6tlvqkyo1xt" path="res://Art/diamond.png" id="9_gyffv"]
 [ext_resource type="Script" uid="uid://ro4a8lhdhu2" path="res://level_3-diamond.gd" id="10_1pe0h"]
 [ext_resource type="Script" uid="uid://cp1qrdpc2hmxa" path="res://wand.gd" id="11_1pe0h"]
+[ext_resource type="Script" uid="uid://bkc5vwygu4j4l" path="res://hint_ui.gd" id="12_27bay"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ihfcg"]
 texture = ExtResource("2_hn12h")
@@ -133,6 +134,18 @@ shader_parameter/glow_speed = 2.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_kfubk"]
 radius = 20.059692
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blokq"]
+bg_color = Color(1, 0.9411765, 0.80784315, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.70980394, 0.54509807, 0.28627452, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [node name="level_1" type="Node2D" unique_id=1385152039]
 script = ExtResource("1_5rr72")
 
@@ -178,5 +191,70 @@ shape = SubResource("CircleShape2D_kfubk")
 [node name="diamond" type="Sprite2D" parent="Area2D" unique_id=1474351735]
 position = Vector2(1.9104462, 0.5714283)
 texture = ExtResource("9_gyffv")
+
+[node name="HintUI" type="CanvasLayer" parent="." unique_id=693619488]
+script = ExtResource("12_27bay")
+level_instructions = "Use the arrow keys to move the princess.
+
+Press E to open the treasure chest.
+
+Press SPACE to pick up the magical wand.
+
+Touch the diamond to enter the next level."
+
+[node name="HintPrompt" type="Label" parent="HintUI" unique_id=873049926]
+offset_left = 54.0
+offset_top = 563.0
+offset_right = 203.0
+offset_bottom = 623.0
+theme_override_colors/font_color = Color(1, 0.8784314, 0.5411765, 1)
+theme_override_colors/font_outline_color = Color(0.22352941, 0.14509805, 0.09803922, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Q - Hints"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintPanel" type="Panel" parent="HintUI" unique_id=332108509]
+offset_left = 187.0
+offset_top = 282.0
+offset_right = 700.0
+offset_bottom = 634.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_blokq")
+
+[node name="TitleLabel" type="Label" parent="HintUI/HintPanel" unique_id=951233214]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 33.0
+offset_right = 350.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 1 - THE MAGICAL WAND"
+
+[node name="InstructionsLabel" type="Label" parent="HintUI/HintPanel" unique_id=2041635258]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.062000003
+anchor_top = -0.25100002
+anchor_right = -0.062000003
+anchor_bottom = -0.25100002
+offset_left = 50.746002
+offset_top = 193.10901
+offset_right = 380.746
+offset_bottom = 372.109
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Find the three magical candles.
+
+Press E near a candle to answer its riddle.
+
+Answer all three riddles correctly.
+
+Light all three candles to unlock the exit."
+
+[node name="CloseHintLabel" type="Label" parent="HintUI/HintPanel" unique_id=159165892]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

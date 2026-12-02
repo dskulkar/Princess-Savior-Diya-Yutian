@@ -11,12 +11,25 @@
 [ext_resource type="Texture2D" uid="uid://cy8314xw2abdi" path="res://Art/PurpleDiamond.png" id="8_s24i2"]
 [ext_resource type="Script" uid="uid://c2o6pesximpt5" path="res://level_4_diamond.gd" id="10_cicwn"]
 [ext_resource type="Texture2D" uid="uid://da6tlvqkyo1xt" path="res://Art/diamond.png" id="11_lj1an"]
+[ext_resource type="Script" uid="uid://bkc5vwygu4j4l" path="res://hint_ui.gd" id="12_lj1an"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tcxjo"]
 size = Vector2(98, 106)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rrs1j"]
 radius = 20.059692
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rrs1j"]
+bg_color = Color(1, 0.9411765, 0.80784315, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.70980394, 0.54509807, 0.28627452, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="level_4" type="Node2D" unique_id=1316185819]
 script = ExtResource("1_5pu08")
@@ -81,12 +94,12 @@ shape = SubResource("RectangleShape2D_tcxjo")
 script = ExtResource("4_66w8i")
 
 [node name="Sprite2D" type="Sprite2D" parent="PurpleDiamond" unique_id=1447114617]
-position = Vector2(704.00006, 362)
+position = Vector2(645, 220.00003)
 scale = Vector2(3.1484377, 2.8281255)
 texture = ExtResource("8_s24i2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PurpleDiamond" unique_id=1596383515]
-position = Vector2(723, 382)
+position = Vector2(654, 238)
 shape = SubResource("RectangleShape2D_tcxjo")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1962405666]
@@ -112,5 +125,73 @@ shape = SubResource("CircleShape2D_rrs1j")
 [node name="diamond" type="Sprite2D" parent="Area2D" unique_id=93541172]
 position = Vector2(1.9104462, 0.5714283)
 texture = ExtResource("11_lj1an")
+
+[node name="HintUI" type="CanvasLayer" parent="." unique_id=802311780]
+script = ExtResource("12_lj1an")
+level_title = "LEVEL 4 - THE LOST DIAMONDS"
+level_instructions = "Find the three magical candles.
+
+Press E near each candle to reveal its riddle.
+
+Answer the riddles correctly to light the candles.
+
+Light all three candles to unlock the exit.
+
+Touch the diamond to enter the next level."
+
+[node name="HintPrompt" type="Label" parent="HintUI" unique_id=787317970]
+offset_left = 957.0
+offset_top = 323.0
+offset_right = 1106.0
+offset_bottom = 383.0
+theme_override_colors/font_color = Color(1, 0.8784314, 0.5411765, 1)
+theme_override_colors/font_outline_color = Color(0.22352941, 0.14509805, 0.09803922, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Q - Hints"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintPanel" type="Panel" parent="HintUI" unique_id=439161674]
+offset_left = 498.0
+offset_top = 167.0
+offset_right = 959.0
+offset_bottom = 526.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rrs1j")
+
+[node name="TitleLabel" type="Label" parent="HintUI/HintPanel" unique_id=942822775]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 33.0
+offset_right = 350.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 3 - THE CANDLE RIDDLES"
+
+[node name="InstructionsLabel" type="Label" parent="HintUI/HintPanel" unique_id=815614359]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.062000003
+anchor_top = -0.25100002
+anchor_right = -0.062000003
+anchor_bottom = -0.25100002
+offset_left = 53.582
+offset_top = 209.10901
+offset_right = 468.582
+offset_bottom = 388.109
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Find the five colored diamonds.
+
+Press E near each diamond to collect it.
+
+Collect all five diamonds to unlock the large diamond.
+
+Touch the large diamond to enter the next level."
+
+[node name="CloseHintLabel" type="Label" parent="HintUI/HintPanel" unique_id=357796615]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

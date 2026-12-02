@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://ck1pwuimi48ub" path="res://Art/candle_purple.png" id="7_fmu3g"]
 [ext_resource type="Script" uid="uid://ro4a8lhdhu2" path="res://level_3-diamond.gd" id="8_liaj6"]
 [ext_resource type="Texture2D" uid="uid://da6tlvqkyo1xt" path="res://Art/diamond.png" id="9_b60u5"]
+[ext_resource type="Script" uid="uid://bkc5vwygu4j4l" path="res://hint_ui.gd" id="10_b60u5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fmu3g"]
 texture = ExtResource("1_j8bo8")
@@ -42,6 +43,18 @@ fill_to = Vector2(1, 0.5)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kmy7e"]
 radius = 20.059692
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kmy7e"]
+bg_color = Color(1, 0.9411765, 0.80784315, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.70980394, 0.54509807, 0.28627452, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="level_3" type="Node2D" unique_id=1952812213]
 script = ExtResource("1_1jdk1")
@@ -158,5 +171,72 @@ shape = SubResource("CircleShape2D_kmy7e")
 [node name="diamond" type="Sprite2D" parent="Diamond" unique_id=1781003861]
 position = Vector2(-2.3880615, -1.1428576)
 texture = ExtResource("9_b60u5")
+
+[node name="HintUI" type="CanvasLayer" parent="." unique_id=1776799317]
+script = ExtResource("10_b60u5")
+level_instructions = "Find the three magical candles.
+
+Press E near each candle to reveal its riddle.
+
+Answer the riddles correctly to light the candles.
+
+Light all three candles to unlock the exit.
+
+Touch the diamond to enter the next level."
+
+[node name="HintPrompt" type="Label" parent="HintUI" unique_id=464609868]
+offset_left = 295.0
+offset_top = 56.0
+offset_right = 444.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(1, 0.8784314, 0.5411765, 1)
+theme_override_colors/font_outline_color = Color(0.22352941, 0.14509805, 0.09803922, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Q - Hints"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintPanel" type="Panel" parent="HintUI" unique_id=1732649575]
+offset_left = 447.0
+offset_top = 14.0
+offset_right = 846.0
+offset_bottom = 373.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kmy7e")
+
+[node name="TitleLabel" type="Label" parent="HintUI/HintPanel" unique_id=1105747424]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 33.0
+offset_right = 350.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 3 - THE CANDLE RIDDLES"
+
+[node name="InstructionsLabel" type="Label" parent="HintUI/HintPanel" unique_id=793710265]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.062000003
+anchor_top = -0.25100002
+anchor_right = -0.062000003
+anchor_bottom = -0.25100002
+offset_left = 51.738007
+offset_top = 195.10901
+offset_right = 381.746
+offset_bottom = 374.109
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Find the three magical candles.
+
+Press E near a candle to answer its riddle.
+
+Answer all three riddles correctly.
+
+Light all three candles to unlock the exit."
+
+[node name="CloseHintLabel" type="Label" parent="HintUI/HintPanel" unique_id=1965322124]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
 
 [connection signal="body_entered" from="Diamond" to="Diamond" method="_on_body_entered"]
