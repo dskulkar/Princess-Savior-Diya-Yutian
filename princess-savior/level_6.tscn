@@ -1,12 +1,51 @@
 [gd_scene format=3 uid="uid://dxir305isjmyq"]
 
 [ext_resource type="Script" uid="uid://cpap7p615thqj" path="res://level_6_diamond.gd" id="1_45q7n"]
+[ext_resource type="Script" uid="uid://c85iut8rlow2x" path="res://level_6.gd" id="1_soim0"]
 [ext_resource type="Texture2D" uid="uid://da6tlvqkyo1xt" path="res://Art/diamond.png" id="2_gvcbt"]
+[ext_resource type="Texture2D" uid="uid://b0obi4dgoqksa" path="res://Art/Level 2.png" id="2_vp58d"]
+[ext_resource type="Texture2D" uid="uid://cx4pykheh46c5" path="res://Art/dragon walking1.png" id="5_3eqwd"]
+[ext_resource type="Texture2D" uid="uid://dtjlxdm4842la" path="res://Art/dragon walking2.png" id="6_xo623"]
+[ext_resource type="Texture2D" uid="uid://b5itkgb564wnh" path="res://Art/dragon walking3.png" id="7_ejlf8"]
+[ext_resource type="Texture2D" uid="uid://orq6vlwyksoi" path="res://Art/dragon walking4.png" id="8_yh5ew"]
+[ext_resource type="PackedScene" uid="uid://b2udgngdmqpxi" path="res://player.tscn" id="9_dxhc4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ugxsx"]
 radius = 20.059692
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_tcxjo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_3eqwd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xo623")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ejlf8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_yh5ew")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcxjo"]
+size = Vector2(257, 274)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blokq"]
+size = Vector2(297, 313)
+
 [node name="level_6" type="Node2D" unique_id=1004244838]
+script = ExtResource("1_soim0")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=673294432]
+position = Vector2(608, 316)
+scale = Vector2(5.1125007, 5.044444)
+texture = ExtResource("2_vp58d")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=102471255]
 position = Vector2(1069, 63)
@@ -20,5 +59,27 @@ shape = SubResource("CircleShape2D_ugxsx")
 [node name="diamond" type="Sprite2D" parent="Area2D" unique_id=2085574219]
 position = Vector2(-1.9104486, 282.8572)
 texture = ExtResource("2_gvcbt")
+
+[node name="Dragon" type="CharacterBody2D" parent="." unique_id=1771802191]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Dragon" unique_id=618875277]
+position = Vector2(259, 213)
+scale = Vector2(1.7833333, 1.9666667)
+sprite_frames = SubResource("SpriteFrames_tcxjo")
+animation = &"walk"
+frame_progress = 0.970389
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon" unique_id=254405457]
+position = Vector2(173.5, 211)
+shape = SubResource("RectangleShape2D_tcxjo")
+
+[node name="AttackArea" type="Area2D" parent="Dragon" unique_id=1844527385]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon/AttackArea" unique_id=1470436533]
+position = Vector2(173.5, 209.5)
+shape = SubResource("RectangleShape2D_blokq")
+
+[node name="princess" parent="." unique_id=2114977263 instance=ExtResource("9_dxhc4")]
+position = Vector2(421, 448)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
