@@ -15,6 +15,8 @@ var wand_ready: bool = false
 func _ready() -> void:
 	# Hide wand before opening chest
 	wand.visible = false
+	
+	
 	wand.remove_from_group("wands")
 
 	# Connect player detection signals
@@ -22,7 +24,7 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 
 	print("Chest is ready!")
-
+	
 
 func _process(_delta: float) -> void:
 	# Press E to open chest
@@ -95,6 +97,11 @@ func collect_wand() -> void:
 	wand.visible = false
 	wand.remove_from_group("wands")
 
+	var player = get_tree().current_scene.find_child("princess", true,false)
+
+	if player and player.has_node("Wand"):
+		player.get_node("Wand"). visible = true
+	
 	print("Magic wand collected!")
 
 

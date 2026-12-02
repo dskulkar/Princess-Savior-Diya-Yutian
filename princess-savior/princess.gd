@@ -30,7 +30,9 @@ func _get_input()->void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if get_tree().get_meta("has_wand", false):
-		$Wand.visible = true
+		var wand = get_node_or_null("Wand")
+		if wand !=null:
+			wand.visible = true
 	
 
 
