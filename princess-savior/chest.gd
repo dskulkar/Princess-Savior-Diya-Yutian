@@ -95,6 +95,11 @@ func collect_wand() -> void:
 	wand.visible = false
 	wand.remove_from_group("wands")
 
+	var player = get_tree().current_scene.find_child("princess", true,false)
+
+	if player and player.has_node("Wand"):
+		player.get_node("Wand"). visible = true
+	
 	print("Magic wand collected!")
 
 

@@ -145,5 +145,7 @@ position = Vector2(-109, -10)
 position = Vector2(-142, -102)
 anchor_mode = 0
 
-[node name="Birds" parent="." unique_id=742283175 instance=ExtResource("4_i7f56")]
-position = Vector2(52, -212)
+[node name="Birds2" parent="." unique_id=742283175 instance=ExtResource("4_i7f56")]
+
+[node name="Birds" parent="." unique_id=2084827131 instance=ExtResource("4_i7f56")]
+position = Vector2(181, -69)

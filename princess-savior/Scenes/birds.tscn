@@ -25,11 +25,12 @@ radius = 35.014282
 script = ExtResource("1_xccdp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1750883595]
-position = Vector2(175, 253)
+position = Vector2(65, 53.875004)
+scale = Vector2(0.49166667, 0.76851857)
 sprite_frames = SubResource("SpriteFrames_kfubk")
 animation = &"fly"
 autoplay = "fly"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2049120373]
-position = Vector2(129, 242)
+position = Vector2(45, 34)
 shape = SubResource("CircleShape2D_kfubk")
