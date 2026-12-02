@@ -19,16 +19,17 @@ scale = Vector2(5.1125007, 5.044444)
 texture = ExtResource("2_i7f56")
 
 [node name="princess" parent="." unique_id=2114977263 instance=ExtResource("3_552vg")]
-position = Vector2(-109, -10)
+position = Vector2(155, 316)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=84522699]
 position = Vector2(-13, -8)
 anchor_mode = 0
 
 [node name="Birds2" parent="." unique_id=742283175 instance=ExtResource("4_i7f56")]
+position = Vector2(67, 166)
 
 [node name="Birds" parent="." unique_id=2084827131 instance=ExtResource("4_i7f56")]
-position = Vector2(181, -69)
+position = Vector2(201, 193)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=661681893]
 position = Vector2(1069, 63)

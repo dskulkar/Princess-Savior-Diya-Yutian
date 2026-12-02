@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://ltlqnemjpta6"]
+
+[ext_resource type="Texture2D" uid="uid://5jsegudmns8c" path="res://Art/victory.png" id="1_qr7ta"]
+[ext_resource type="Script" uid="uid://b3n6bsnjifkyj" path="res://victory.gd" id="1_v3ap6"]
+[ext_resource type="PackedScene" uid="uid://b2udgngdmqpxi" path="res://player.tscn" id="2_v3ap6"]
+[ext_resource type="Texture2D" uid="uid://c67rgu05fm6cy" path="res://Art/Crown.png" id="3_e8xaq"]
+[ext_resource type="Texture2D" uid="uid://6wk70hs2w04c" path="res://Art/confetti.png" id="5_e8xaq"]
+[ext_resource type="Texture2D" uid="uid://ddiugd27acuji" path="res://Art/Play again.png" id="6_u1yty"]
+[ext_resource type="Texture2D" uid="uid://7akt740u8af6" path="res://Art/main menu.png" id="7_msd2c"]
+
+[sub_resource type="Gradient" id="Gradient_v3ap6"]
+offsets = PackedFloat32Array(0.0026041667, 0.19791667, 0.40625, 0.6015625, 0.8151042)
+colors = PackedColorArray(1, 0.4745098, 0.6784314, 1, 1, 0.8352941, 0.30980393, 1, 0.5058824, 0.9019608, 0.627451, 1, 0.39215687, 0.70980394, 0.9647059, 1, 0.7529412, 0.5176471, 0.9882353, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_v245v"]
+gradient = SubResource("Gradient_v3ap6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ebtt0"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(576, 5, 0)
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 30.0
+initial_velocity_max = 100.0
+angular_velocity_min = -180.00002
+angular_velocity_max = 179.99998
+gravity = Vector3(0, 80, 0)
+scale_min = 0.5
+scale_max = 1.5
+color_initial_ramp = SubResource("GradientTexture1D_v245v")
+
+[sub_resource type="Animation" id="Animation_15ee3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("princess:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(81, 596)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crown:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(600, 593)]
+}
+
+[sub_resource type="Animation" id="Animation_u1yty"]
+resource_name = "victory"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("princess:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 2.0333333, 2.2333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(81, 596), Vector2(575, 598), Vector2(575, 598)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crown:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 2.0333333, 2.5666666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(600, 593), Vector2(600, 593), Vector2(605.99994, 480)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_msd2c"]
+_data = {
+&"RESET": SubResource("Animation_15ee3"),
+&"victory": SubResource("Animation_u1yty")
+}
+
+[node name="Victory" type="Node2D" unique_id=88159151]
+script = ExtResource("1_v3ap6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1291601625]
+process_mode = 3
+position = Vector2(577, 328)
+scale = Vector2(3.6187499, 3.6166666)
+texture = ExtResource("1_qr7ta")
+
+[node name="princess" parent="." unique_id=2114977263 instance=ExtResource("2_v3ap6")]
+process_mode = 4
+position = Vector2(81, 596)
+
+[node name="Crown" type="Sprite2D" parent="." unique_id=921116661]
+position = Vector2(600, 593)
+scale = Vector2(1.6875001, 1.609375)
+texture = ExtResource("3_e8xaq")
+
+[node name="Confetti" type="GPUParticles2D" parent="." unique_id=1422539772]
+z_index = 20
+position = Vector2(566, -3)
+emitting = false
+amount = 200
+texture = ExtResource("5_e8xaq")
+lifetime = 5.0
+one_shot = true
+explosiveness = 0.6
+process_material = SubResource("ParticleProcessMaterial_ebtt0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1698510055]
+libraries/ = SubResource("AnimationLibrary_msd2c")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1769747522]
+
+[node name="VictoryLabel" type="Label" parent="CanvasLayer" unique_id=1751854071]
+anchors_preset = -1
+anchor_left = -0.007
+anchor_right = -0.007
+offset_left = 435.064
+offset_top = 183.0
+offset_right = 718.064
+offset_bottom = 271.0
+theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+text = "VICTORY!"
+horizontal_alignment = 1
+
+[node name="StoryLabel" type="Label" parent="CanvasLayer" unique_id=813765924]
+offset_left = 289.0
+offset_top = 279.0
+offset_right = 852.0
+offset_bottom = 324.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "The Crown Has Been Recovered!"
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="TextureButton" parent="CanvasLayer" unique_id=751686244]
+anchors_preset = -1
+anchor_left = 0.019000001
+anchor_right = 0.019000001
+offset_left = 214.112
+offset_top = 286.0
+offset_right = 529.112
+offset_bottom = 524.0
+texture_normal = ExtResource("6_u1yty")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MainMenuButton" type="TextureButton" parent="CanvasLayer" unique_id=446514918]
+anchors_preset = -1
+anchor_left = 0.13000001
+anchor_top = 0.058000002
+anchor_right = 0.13000001
+anchor_bottom = 0.058000002
+offset_left = 484.24
+offset_top = 271.41602
+offset_right = 799.24
+offset_bottom = 509.41602
+texture_normal = ExtResource("7_msd2c")
+ignore_texture_size = true
+stretch_mode = 5

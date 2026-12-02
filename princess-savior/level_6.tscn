@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dxir305isjmyq"]
+
+[ext_resource type="Script" uid="uid://cpap7p615thqj" path="res://level_6_diamond.gd" id="1_45q7n"]
+[ext_resource type="Texture2D" uid="uid://da6tlvqkyo1xt" path="res://Art/diamond.png" id="2_gvcbt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ugxsx"]
+radius = 20.059692
+
+[node name="level_6" type="Node2D" unique_id=1004244838]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=102471255]
+position = Vector2(1069, 63)
+scale = Vector2(2.0937505, 1.7499998)
+script = ExtResource("1_45q7n")
+
+[node name="goal" type="CollisionShape2D" parent="Area2D" unique_id=1970921327]
+position = Vector2(-8.597019, 284.57147)
+shape = SubResource("CircleShape2D_ugxsx")
+
+[node name="diamond" type="Sprite2D" parent="Area2D" unique_id=2085574219]
+position = Vector2(-1.9104486, 282.8572)
+texture = ExtResource("2_gvcbt")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

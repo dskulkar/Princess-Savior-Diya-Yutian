@@ -52,7 +52,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAAAAAA
 tile_set = SubResource("TileSet_7ds5r")
 
 [node name="princess" parent="." unique_id=2114977263 instance=ExtResource("1_ayd5w")]
-position = Vector2(118, 113)
+position = Vector2(120, 236)
 
 [node name="BlueCandle" type="Area2D" parent="." unique_id=447215757]
 position = Vector2(69, 319)
