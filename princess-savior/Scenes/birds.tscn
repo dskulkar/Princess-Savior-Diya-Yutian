@@ -21,7 +21,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_kfubk"]
 radius = 35.014282
 
-[node name="Birds" type="CharacterBody2D" unique_id=742283175]
+[node name="Birds" type="CharacterBody2D" unique_id=742283175 groups=["birds"]]
 script = ExtResource("1_xccdp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1750883595]

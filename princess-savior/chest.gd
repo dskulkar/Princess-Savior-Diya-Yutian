@@ -88,9 +88,9 @@ func collect_wand() -> void:
 	if wand_collected or not wand_ready:
 		return
 
-	wand_collected = true
+	
 	wand_ready = false
-
+	
 #save wand to scene tree
 	get_tree().set_meta("has_wand", true)
 	# Hide wand after collection
@@ -100,10 +100,9 @@ func collect_wand() -> void:
 	var player = get_tree().current_scene.find_child("princess", true,false)
 
 	if player and player.has_node("Wand"):
+		get_tree().set_meta("has_wand", true)
 		player.get_node("Wand"). visible = true
-	
 	print("Magic wand collected!")
 
-
 func _on_chest_opened() -> void:
-	pass # Replace with function body.
+	pass

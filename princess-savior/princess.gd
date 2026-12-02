@@ -3,7 +3,8 @@ extends CharacterBody2D
 @export var acceleration:float = 0.05
 @export var decelaration: float = 0.08
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
-
+@export var knockback_distance: float= 120.0
+var can_blast: bool = true
 func _physics_process(delta:float)->void:
 	_get_input()
 	if velocity.x>0:
@@ -38,4 +39,35 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	var particles = get_node_or_null("Wand/GPUParticles2D")
+	var hitbox = get_node_or_null("Wand/MagicHitbox")
+	var hitbox_shape = get_node_or_null("Wand/MagicHitbox/CollisionShape2D")
+	if particles == null:
+			return
+	
+	if $Wand.visible and Input.is_key_pressed(KEY_R):
+		particles.emitting = true
+		
+	if hitbox_shape != null :
+		hitbox_shape.disabled = false
+		
+	if can_blast and hitbox != null:
+		blast_birds_back(hitbox)
+	else:
+		if particles != null:
+			particles.emitting = false
+		if hitbox_shape != null:
+			hitbox_shape.disabled = true
+
+func blast_birds_back(hitbox: Area2D)->void:
+	can_blast = false
+	
+	var targets = hitbox.get_overlapping_bodies() + hitbox.get_overlapping_areas()
+	
+	for target in targets:
+		if target.is_in_group("birds") or "bird" in target.name.to_lower():
+			var away_dir: Vector2 = (target.global_position-global_position).normalized()
+			target.global_position +=away_dir*knockback_distance
+	
+	await get_tree().create_timer(0.3).timeout
+	can_blast = true
