@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 500.0
+@export var speed: float = 80.0
 var player: Node2D = null
 
 func _ready()->void:
