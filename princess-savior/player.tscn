@@ -46,7 +46,9 @@ autoplay = "walk"
 frame_progress = 0.40875515
 
 [node name="Wand" type="Sprite2D" parent="." unique_id=695461193]
-visible = false
-position = Vector2(34, 27)
+position = Vector2(46, 4)
 scale = Vector2(0.375, 0.41111112)
 texture = ExtResource("6_2hs0m")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Wand" unique_id=1147164281]
+position = Vector2(0, -26.756756)

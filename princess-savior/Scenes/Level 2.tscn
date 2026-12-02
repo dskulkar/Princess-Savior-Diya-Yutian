@@ -21,6 +21,11 @@ texture = ExtResource("2_i7f56")
 [node name="princess" parent="." unique_id=2114977263 instance=ExtResource("3_552vg")]
 position = Vector2(100, 341)
 
+[node name="Wand" parent="princess" index="2" unique_id=695461193]
+visible = true
+position = Vector2(45, 1.9999973)
+scale = Vector2(0.45312506, 0.47777814)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=84522699]
 position = Vector2(-13, -8)
 anchor_mode = 0
@@ -45,3 +50,5 @@ position = Vector2(1.9104462, 0.5714283)
 texture = ExtResource("6_m2mxc")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+
+[editable path="princess"]
