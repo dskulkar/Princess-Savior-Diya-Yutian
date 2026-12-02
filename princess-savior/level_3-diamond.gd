@@ -10,7 +10,7 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.name != "prince":
+	if body.name != "princess" and body.name != "prince":
 		return
 
 	if not visible or is_changing_scene:
@@ -22,7 +22,3 @@ func _on_body_entered(body: Node2D) -> void:
 		"change_scene_to_file",
         "res://level_4.tscn"
 	)
-
-
-	
-	
