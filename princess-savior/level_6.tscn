@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b5itkgb564wnh" path="res://Art/dragon walking3.png" id="7_ejlf8"]
 [ext_resource type="Texture2D" uid="uid://orq6vlwyksoi" path="res://Art/dragon walking4.png" id="8_yh5ew"]
 [ext_resource type="PackedScene" uid="uid://b2udgngdmqpxi" path="res://player.tscn" id="9_dxhc4"]
+[ext_resource type="Script" uid="uid://bkc5vwygu4j4l" path="res://hint_ui.gd" id="10_vp58d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ugxsx"]
 radius = 20.059692
@@ -47,6 +48,18 @@ bg_color = Color(0.9886921, 0.18005696, 0.1745238, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e8yws"]
 size = Vector2(331, 329)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3eqwd"]
+bg_color = Color(1, 0.9411765, 0.80784315, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.70980394, 0.54509807, 0.28627452, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="level_6" type="Node2D" unique_id=1004244838]
 script = ExtResource("1_soim0")
@@ -110,5 +123,73 @@ shape = SubResource("RectangleShape2D_e8yws")
 
 [node name="princess" parent="." unique_id=2114977263 instance=ExtResource("9_dxhc4")]
 position = Vector2(421, 448)
+
+[node name="HintUI" type="CanvasLayer" parent="." unique_id=985262047]
+script = ExtResource("10_vp58d")
+level_title = "LEVEL6 - THE DRAGON CHASE"
+level_instructions = "Watch out! The dragon is chasing you.
+
+Keep moving to avoid the dragon.
+
+Press R to attack with your magical wand.
+
+Hit the dragon five times to defeat it.
+
+Touch the diamond to enter the final level."
+
+[node name="HintPrompt" type="Label" parent="HintUI" unique_id=2053573640]
+offset_left = 295.0
+offset_top = 56.0
+offset_right = 444.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(1, 0.8784314, 0.5411765, 1)
+theme_override_colors/font_outline_color = Color(0.22352941, 0.14509805, 0.09803922, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Q - Hints"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintPanel" type="Panel" parent="HintUI" unique_id=1616573296]
+offset_left = 447.0
+offset_top = 14.0
+offset_right = 846.0
+offset_bottom = 373.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3eqwd")
+
+[node name="TitleLabel" type="Label" parent="HintUI/HintPanel" unique_id=1427897936]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 33.0
+offset_right = 350.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 3 - THE CANDLE RIDDLES"
+
+[node name="InstructionsLabel" type="Label" parent="HintUI/HintPanel" unique_id=65836568]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.062000003
+anchor_top = -0.25100002
+anchor_right = -0.062000003
+anchor_bottom = -0.25100002
+offset_left = 51.738007
+offset_top = 195.10901
+offset_right = 381.746
+offset_bottom = 374.109
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Find the three magical candles.
+
+Press E near a candle to answer its riddle.
+
+Answer all three riddles correctly.
+
+Light all three candles to unlock the exit."
+
+[node name="CloseHintLabel" type="Label" parent="HintUI/HintPanel" unique_id=2138533364]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

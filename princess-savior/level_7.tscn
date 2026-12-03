@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dtjlxdm4842la" path="res://Art/dragon walking2.png" id="11_21kf8"]
 [ext_resource type="Texture2D" uid="uid://b5itkgb564wnh" path="res://Art/dragon walking3.png" id="12_v82rf"]
 [ext_resource type="Texture2D" uid="uid://orq6vlwyksoi" path="res://Art/dragon walking4.png" id="13_57xvv"]
+[ext_resource type="Script" uid="uid://bkc5vwygu4j4l" path="res://hint_ui.gd" id="15_8t08o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nak3m"]
 texture = ExtResource("1_2pghd")
@@ -90,6 +91,18 @@ bg_color = Color(0.9886921, 0.18005696, 0.1745238, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p5r8d"]
 size = Vector2(331, 329)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gjgpw"]
+bg_color = Color(1, 0.9411765, 0.80784315, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.70980394, 0.54509807, 0.28627452, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [node name="level_7" type="Node2D" unique_id=1285571203]
 script = ExtResource("1_cvd2s")
 
@@ -121,7 +134,7 @@ position = Vector2(375, 507.00006)
 scale = Vector2(1.7833333, 1.9666667)
 sprite_frames = SubResource("SpriteFrames_clven")
 animation = &"fire"
-frame_progress = 0.2731141
+frame_progress = 0.40335524
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon" unique_id=935576629]
 position = Vector2(332, 509)
@@ -158,5 +171,73 @@ show_percentage = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon/HurtBox" unique_id=271097278]
 position = Vector2(335, 500)
 shape = SubResource("RectangleShape2D_p5r8d")
+
+[node name="HintUI" type="CanvasLayer" parent="." unique_id=1729999661]
+script = ExtResource("15_8t08o")
+level_title = "LEVEL 7 - THE FINAL BATTLE"
+level_instructions = "Beware of the fire-breathing dragon!
+
+The dragon will chase you when you get close.
+
+Press R to attack with your magical wand.
+
+Hit the dragon five times to defeat it.
+
+Touch the diamond to reclaim the stolen crown!"
+
+[node name="HintPrompt" type="Label" parent="HintUI" unique_id=561177067]
+offset_left = 295.0
+offset_top = 56.0
+offset_right = 444.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(1, 0.8784314, 0.5411765, 1)
+theme_override_colors/font_outline_color = Color(0.22352941, 0.14509805, 0.09803922, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Q - Hints"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintPanel" type="Panel" parent="HintUI" unique_id=341486742]
+offset_left = 447.0
+offset_top = 14.0
+offset_right = 846.0
+offset_bottom = 373.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gjgpw")
+
+[node name="TitleLabel" type="Label" parent="HintUI/HintPanel" unique_id=1308616305]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 33.0
+offset_right = 350.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 3 - THE CANDLE RIDDLES"
+
+[node name="InstructionsLabel" type="Label" parent="HintUI/HintPanel" unique_id=551281286]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.062000003
+anchor_top = -0.25100002
+anchor_right = -0.062000003
+anchor_bottom = -0.25100002
+offset_left = 51.738007
+offset_top = 195.10901
+offset_right = 381.746
+offset_bottom = 374.109
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Find the three magical candles.
+
+Press E near a candle to answer its riddle.
+
+Answer all three riddles correctly.
+
+Light all three candles to unlock the exit."
+
+[node name="CloseHintLabel" type="Label" parent="HintUI/HintPanel" unique_id=503477046]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
 
 [connection signal="body_entered" from="Diamond" to="Diamond" method="_on_body_entered"]
