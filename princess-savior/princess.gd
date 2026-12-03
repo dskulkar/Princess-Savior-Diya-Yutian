@@ -41,33 +41,44 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var particles = get_node_or_null("Wand/GPUParticles2D")
 	var hitbox = get_node_or_null("Wand/MagicHitbox")
-	var hitbox_shape = get_node_or_null("Wand/MagicHitbox/CollisionShape2D")
+	
 	if particles == null:
 			return
 	
 	if $Wand.visible and Input.is_key_pressed(KEY_R):
 		particles.emitting = true
 		
-	if hitbox_shape != null :
-		hitbox_shape.disabled = false
+
 		
 	if can_blast and hitbox != null:
 		blast_birds_back(hitbox)
 	else:
 		if particles != null:
 			particles.emitting = false
-		if hitbox_shape != null:
-			hitbox_shape.disabled = true
+		
 
 func blast_birds_back(hitbox: Area2D)->void:
 	can_blast = false
-	
 	var targets = hitbox.get_overlapping_bodies() + hitbox.get_overlapping_areas()
 	
 	for target in targets:
 		if target.is_in_group("birds") or "bird" in target.name.to_lower():
 			var away_dir: Vector2 = (target.global_position-global_position).normalized()
+			if target.has_method("hit_by_wand"):
+				target.hit_by_wand(away_dir * knockback_distance)
+			else:
+				target.queue_free()
 			target.global_position +=away_dir*knockback_distance
 	
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.5).timeout
 	can_blast = true
+
+func _unhandled_input(event: InputEvent)-> void:
+	if $Wand.visible and event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_R and can_blast:
+			var particles = get_node_or_null("Wand/GPUParticles2D")
+			var hitbox = get_node_or_null("Wand/MagicHitbox")
+			if particles != null:
+					particles.restart()
+			if hitbox !=null:
+					blast_birds_back(hitbox)

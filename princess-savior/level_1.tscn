@@ -157,6 +157,9 @@ tile_set = SubResource("TileSet_tcxjo")
 [node name="princess" parent="." unique_id=2114977263 instance=ExtResource("1_hbghi")]
 position = Vector2(338, 276)
 
+[node name="Wand" parent="princess" index="2" unique_id=695461193]
+visible = false
+
 [node name="Chest" type="Area2D" parent="." unique_id=88723460 groups=["chests"]]
 script = ExtResource("3_5hph3")
 
@@ -258,3 +261,5 @@ offset_right = 40.0
 offset_bottom = 23.0
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+
+[editable path="princess"]
