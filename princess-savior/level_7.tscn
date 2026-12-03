@@ -1,3 +1,162 @@
-[gd_scene format=3 uid="uid://fqgwwgysdaew"]
+[gd_scene format=4 uid="uid://fqgwwgysdaew"]
+
+[ext_resource type="Texture2D" uid="uid://c0po5t1x1gnba" path="res://Art/background-level1.png" id="1_2pghd"]
+[ext_resource type="Script" uid="uid://dmo52jselu24d" path="res://level_7.gd" id="1_cvd2s"]
+[ext_resource type="PackedScene" uid="uid://b2udgngdmqpxi" path="res://player.tscn" id="2_mvmg7"]
+[ext_resource type="Script" uid="uid://bp10hd1gc4ym7" path="res://level_7_diamond.gd" id="3_nak3m"]
+[ext_resource type="Texture2D" uid="uid://da6tlvqkyo1xt" path="res://Art/diamond.png" id="4_4ryn0"]
+[ext_resource type="Texture2D" uid="uid://pt5i1unnhls4" path="res://Art/dragon breathing fire1.png" id="5_pfhdb"]
+[ext_resource type="Texture2D" uid="uid://id1mexdwqeo3" path="res://Art/dragon breathing fire2.png" id="6_cvd2s"]
+[ext_resource type="Texture2D" uid="uid://vl068tw4m446" path="res://Art/dragon breathing fire3.png" id="7_8t08o"]
+[ext_resource type="Texture2D" uid="uid://3gfar6n5punn" path="res://Art/dragon breathing fire4.png" id="8_gjgpw"]
+[ext_resource type="Texture2D" uid="uid://b01oyju7ops3a" path="res://Art/dragon breathing fire5.png" id="9_anmol"]
+[ext_resource type="Texture2D" uid="uid://cx4pykheh46c5" path="res://Art/dragon walking1.png" id="10_hvfyj"]
+[ext_resource type="Texture2D" uid="uid://dtjlxdm4842la" path="res://Art/dragon walking2.png" id="11_21kf8"]
+[ext_resource type="Texture2D" uid="uid://b5itkgb564wnh" path="res://Art/dragon walking3.png" id="12_v82rf"]
+[ext_resource type="Texture2D" uid="uid://orq6vlwyksoi" path="res://Art/dragon walking4.png" id="13_57xvv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nak3m"]
+texture = ExtResource("1_2pghd")
+texture_region_size = Vector2i(9, 9)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+2:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4ryn0"]
+tile_size = Vector2i(9, 9)
+sources/0 = SubResource("TileSetAtlasSource_nak3m")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_12rt6"]
+radius = 20.059692
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_clven"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_pfhdb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_cvd2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8t08o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gjgpw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_anmol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hvfyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_21kf8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_v82rf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_57xvv")
+}],
+"loop": 1,
+"name": &"fire",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yc0nb"]
+size = Vector2(257, 274)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tcxjo"]
+radius = 181.62048
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4li2"]
+size = Vector2(297, 313)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lsrmt"]
+bg_color = Color(0.2509804, 0.13725491, 0.16862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5lvst"]
+bg_color = Color(0.9886921, 0.18005696, 0.1745238, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5r8d"]
+size = Vector2(331, 329)
 
 [node name="level_7" type="Node2D" unique_id=1285571203]
+script = ExtResource("1_cvd2s")
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1306765397]
+scale = Vector2(10, 10)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAAAAAAAAAADAAAAAAABAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAABAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAABAAAAAAAKAAAAAAAAAAAAAAALAAAAAAABAAAAAAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAACAAEAAAAAAAEAAAADAAEAAAABAAEAAAAEAAEAAAAAAAEAAAAFAAEAAAAAAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAABAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAABAAAAAAALAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAABAAAAAAACAAIAAAAAAAAAAAADAAIAAAABAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAABAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAABAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAABAAAAAAAKAAIAAAAAAAAAAAALAAIAAAABAAAAAAAAAAMAAAAAAAEAAAABAAMAAAABAAEAAAACAAMAAAAAAAEAAAADAAMAAAABAAEAAAAEAAMAAAAAAAEAAAAFAAMAAAABAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAABAAEAAAAIAAMAAAAAAAEAAAAJAAMAAAABAAEAAAAKAAMAAAAAAAEAAAALAAMAAAABAAEAAAAMAAAAAAAAAAAAAAAMAAEAAAABAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAABAAAAAAAAAAQAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAAAAAAAAAADAAQAAAABAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAABAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAABAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAABAAAAAAAKAAQAAAAAAAAAAAALAAQAAAABAAAAAAAMAAQAAAAAAAAAAAAAAAUAAAAAAAEAAAABAAUAAAABAAEAAAACAAUAAAAAAAEAAAADAAUAAAABAAEAAAAEAAUAAAAAAAEAAAAFAAUAAAABAAEAAAAGAAUAAAAAAAEAAAAHAAUAAAABAAEAAAAIAAUAAAAAAAEAAAAJAAUAAAABAAEAAAAKAAUAAAAAAAEAAAALAAUAAAABAAEAAAAMAAUAAAAAAAEAAAAAAAYAAAAAAAAAAAABAAYAAAABAAAAAAACAAYAAAAAAAAAAAADAAYAAAABAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAABAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAABAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAABAAAAAAAKAAYAAAAAAAAAAAALAAYAAAABAAAAAAAMAAYAAAAAAAAAAAAAAAcAAAAAAAEAAAABAAcAAAABAAEAAAACAAcAAAAAAAEAAAADAAcAAAABAAEAAAAEAAcAAAAAAAEAAAAFAAcAAAABAAEAAAAGAAcAAAAAAAEAAAAHAAcAAAABAAEAAAAIAAcAAAAAAAEAAAAJAAcAAAABAAEAAAAKAAcAAAAAAAEAAAALAAcAAAABAAEAAAAMAAcAAAAAAAEAAAA=")
+tile_set = SubResource("TileSet_4ryn0")
+
+[node name="princess" parent="." unique_id=2114977263 instance=ExtResource("2_mvmg7")]
+position = Vector2(776, 563)
+
+[node name="Diamond" type="Area2D" parent="." unique_id=2080373545]
+position = Vector2(1105, 65)
+scale = Vector2(2.0937505, 1.7499998)
+script = ExtResource("3_nak3m")
+
+[node name="goal" type="CollisionShape2D" parent="Diamond" unique_id=1694725291]
+position = Vector2(-7.1641846, 0)
+shape = SubResource("CircleShape2D_12rt6")
+
+[node name="diamond" type="Sprite2D" parent="Diamond" unique_id=447152385]
+position = Vector2(-2.3880615, -1.1428576)
+texture = ExtResource("4_4ryn0")
+
+[node name="Dragon" type="CharacterBody2D" parent="." unique_id=1039424068]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Dragon" unique_id=837609789]
+position = Vector2(375, 507.00006)
+scale = Vector2(1.7833333, 1.9666667)
+sprite_frames = SubResource("SpriteFrames_clven")
+animation = &"fire"
+frame_progress = 0.2731141
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon" unique_id=935576629]
+position = Vector2(332, 509)
+shape = SubResource("RectangleShape2D_yc0nb")
+
+[node name="detection_area" type="Area2D" parent="Dragon" unique_id=1920803108]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon/detection_area" unique_id=1082874091]
+position = Vector2(327, 512)
+shape = SubResource("CircleShape2D_tcxjo")
+
+[node name="AttackArea" type="Area2D" parent="Dragon" unique_id=1718092347]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon/AttackArea" unique_id=1694847045]
+position = Vector2(333, 502)
+shape = SubResource("RectangleShape2D_v4li2")
+
+[node name="HealthBar" type="ProgressBar" parent="Dragon" unique_id=1677165277]
+z_index = 10
+offset_left = 203.0
+offset_top = 351.0
+offset_right = 496.0
+offset_bottom = 371.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_lsrmt")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5lvst")
+max_value = 5.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="HurtBox" type="Area2D" parent="Dragon" unique_id=2097142090]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon/HurtBox" unique_id=271097278]
+position = Vector2(335, 500)
+shape = SubResource("RectangleShape2D_p5r8d")
+
+[connection signal="body_entered" from="Diamond" to="Diamond" method="_on_body_entered"]

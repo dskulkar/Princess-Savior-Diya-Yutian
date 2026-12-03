@@ -39,6 +39,15 @@ size = Vector2(257, 274)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_blokq"]
 size = Vector2(297, 313)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tcxjo"]
+bg_color = Color(0.2509804, 0.13725491, 0.16862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blokq"]
+bg_color = Color(0.9886921, 0.18005696, 0.1745238, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8yws"]
+size = Vector2(331, 329)
+
 [node name="level_6" type="Node2D" unique_id=1004244838]
 script = ExtResource("1_soim0")
 
@@ -78,6 +87,26 @@ shape = SubResource("RectangleShape2D_tcxjo")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon/AttackArea" unique_id=1470436533]
 position = Vector2(173.5, 209.5)
 shape = SubResource("RectangleShape2D_blokq")
+
+[node name="HealthBar" type="ProgressBar" parent="Dragon" unique_id=1714270445]
+z_index = 10
+offset_left = 23.0
+offset_top = 54.0
+offset_right = 316.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_tcxjo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_blokq")
+max_value = 5.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="HurtBox" type="Area2D" parent="Dragon" unique_id=1677540496]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dragon/HurtBox" unique_id=403497691]
+position = Vector2(172.5, 211.5)
+shape = SubResource("RectangleShape2D_e8yws")
 
 [node name="princess" parent="." unique_id=2114977263 instance=ExtResource("9_dxhc4")]
 position = Vector2(421, 448)
