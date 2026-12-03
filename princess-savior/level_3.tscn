@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://da6tlvqkyo1xt" path="res://Art/diamond.png" id="9_b60u5"]
 [ext_resource type="Script" uid="uid://bkc5vwygu4j4l" path="res://hint_ui.gd" id="10_b60u5"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fmu3g"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b60u5"]
 texture = ExtResource("1_j8bo8")
 texture_region_size = Vector2i(9, 9)
 0:0/0 = 0
@@ -28,7 +28,7 @@ texture_region_size = Vector2i(9, 9)
 
 [sub_resource type="TileSet" id="TileSet_7ds5r"]
 tile_size = Vector2i(9, 9)
-sources/0 = SubResource("TileSetAtlasSource_fmu3g")
+sources/0 = SubResource("TileSetAtlasSource_b60u5")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1jdk1"]
 size = Vector2(157, 165)
