@@ -199,5 +199,8 @@ position = Vector2(-105, 0.99999976)
 scale = Vector2(0.05, 0.05)
 
 [node name="Camera2D2" type="Camera2D" parent="princess" unique_id=691934950]
+position = Vector2(-119.99999, -119.999985)
+anchor_mode = 0
+zoom = Vector2(20, 20)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
