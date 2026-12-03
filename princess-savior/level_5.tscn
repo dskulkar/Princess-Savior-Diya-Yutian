@@ -198,9 +198,6 @@ polygon = PackedVector2Array(15, 48, 14, 43, 76, 47, 77, 56, 74, 56, 74, 52, 18,
 position = Vector2(-105, 0.99999976)
 scale = Vector2(0.05, 0.05)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=948246923]
-position = Vector2(-114, -51)
-anchor_mode = 0
-zoom = Vector2(5, 5)
+[node name="Camera2D2" type="Camera2D" parent="princess" unique_id=691934950]
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
