@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b7di4l6wd1fww"]
+
+[ext_resource type="AudioStream" uid="uid://jflqa86ev6ok" path="res://background_music.ogg" id="1_tylfe"]
+
+[node name="MusicManager" type="AudioStreamPlayer" unique_id=945526144]
+stream = ExtResource("1_tylfe")
+volume_db = -12.0
+autoplay = true

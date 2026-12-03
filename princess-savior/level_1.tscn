@@ -9,7 +9,7 @@
 [ext_resource type="Shader" uid="uid://cs66q412bj3dh" path="res://level_1.gdshader" id="5_j7kpp"]
 [ext_resource type="Texture2D" uid="uid://c55ocykhhgvd5" path="res://Art/box-open.png" id="6_5rr72"]
 [ext_resource type="Texture2D" uid="uid://da6tlvqkyo1xt" path="res://Art/diamond.png" id="9_gyffv"]
-[ext_resource type="Script" uid="uid://ro4a8lhdhu2" path="res://level_3-diamond.gd" id="10_1pe0h"]
+[ext_resource type="Script" uid="uid://cc137g0hant4r" path="res://level_1_diamond.gd" id="10_27bay"]
 [ext_resource type="Script" uid="uid://cp1qrdpc2hmxa" path="res://wand.gd" id="11_1pe0h"]
 [ext_resource type="Script" uid="uid://bkc5vwygu4j4l" path="res://hint_ui.gd" id="12_27bay"]
 
@@ -182,7 +182,7 @@ script = ExtResource("11_1pe0h")
 [node name="Area2D" type="Area2D" parent="." unique_id=575592650]
 position = Vector2(1069, 63)
 scale = Vector2(2.0937505, 1.7499998)
-script = ExtResource("10_1pe0h")
+script = ExtResource("10_27bay")
 
 [node name="goal" type="CollisionShape2D" parent="Area2D" unique_id=526281276]
 position = Vector2(-2.8656769, 1.1428573)
