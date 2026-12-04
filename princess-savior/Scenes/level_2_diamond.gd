@@ -18,7 +18,4 @@ func _on_body_entered(body: Node2D) -> void:
 
 	is_changing_scene = true
 
-	get_tree().call_deferred(
-		"change_scene_to_file",
-        "res://level_3.tscn"
-	)
+	get_tree().call_deferred("change_scene_to_file", "res://level_3.tscn")
