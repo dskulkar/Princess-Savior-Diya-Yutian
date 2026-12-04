@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://b5itkgb564wnh" path="res://Art/dragon walking3.png" id="12_v82rf"]
 [ext_resource type="Texture2D" uid="uid://orq6vlwyksoi" path="res://Art/dragon walking4.png" id="13_57xvv"]
 [ext_resource type="Script" uid="uid://bkc5vwygu4j4l" path="res://hint_ui.gd" id="15_8t08o"]
+[ext_resource type="PackedScene" uid="uid://c3yiiol3xsu7" path="res://Scenes/birds.tscn" id="16_gjgpw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nak3m"]
 texture = ExtResource("1_2pghd")
@@ -102,6 +103,18 @@ corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfubk"]
+size = Vector2(20, 734)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a2i5o"]
+size = Vector2(1217, 51)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mjnfe"]
+size = Vector2(38, 719)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fir7u"]
+size = Vector2(1194, 93)
 
 [node name="level_7" type="Node2D" unique_id=1285571203]
 script = ExtResource("1_cvd2s")
@@ -239,5 +252,33 @@ Light all three candles to unlock the exit."
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="Birds" parent="." unique_id=742283175 instance=ExtResource("16_gjgpw")]
+scale = Vector2(1.5696176, 1.4871632)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1019738980]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2109498649]
+position = Vector2(0, 357)
+shape = SubResource("RectangleShape2D_kfubk")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=717366529]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=629126543]
+position = Vector2(598.5, -35.5)
+scale = Vector2(1, 1.3944676)
+shape = SubResource("RectangleShape2D_a2i5o")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=648452828]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=438261777]
+position = Vector2(1191, 349.5)
+shape = SubResource("RectangleShape2D_mjnfe")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1678832820]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1810650001]
+position = Vector2(587, 763.5)
+shape = SubResource("RectangleShape2D_fir7u")
 
 [connection signal="body_entered" from="Diamond" to="Diamond" method="_on_body_entered"]
