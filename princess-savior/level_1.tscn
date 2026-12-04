@@ -146,6 +146,18 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a2i5o"]
+size = Vector2(20, 731)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mjnfe"]
+size = Vector2(1185, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q7pgi"]
+size = Vector2(34.96224, 67)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aia0m"]
+size = Vector2(37, 767)
+
 [node name="level_1" type="Node2D" unique_id=1385152039]
 script = ExtResource("1_5rr72")
 
@@ -259,6 +271,31 @@ Light all three candles to unlock the exit."
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1680344073]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1146337586]
+position = Vector2(0, 355.5)
+shape = SubResource("RectangleShape2D_a2i5o")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=654560581]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1491112820]
+position = Vector2(582.5, 0)
+shape = SubResource("RectangleShape2D_mjnfe")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1373118348]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=2145673184]
+position = Vector2(396.20007, 756.5)
+scale = Vector2(52.959995, 1)
+shape = SubResource("RectangleShape2D_q7pgi")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=492650004]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1552610794]
+position = Vector2(1191.5, 373.5)
+shape = SubResource("RectangleShape2D_aia0m")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 

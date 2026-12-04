@@ -31,6 +31,18 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfubk"]
+size = Vector2(67, 677)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a2i5o"]
+size = Vector2(1245, 47)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mjnfe"]
+size = Vector2(20, 684)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fir7u"]
+size = Vector2(1281, 48)
+
 [node name="level_4" type="Node2D" unique_id=1316185819]
 script = ExtResource("1_5pu08")
 
@@ -193,5 +205,29 @@ Touch the large diamond to enter the next level."
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1385953396]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=953319462]
+position = Vector2(-53.5, 328.5)
+shape = SubResource("RectangleShape2D_kfubk")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=394297911]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1794685086]
+position = Vector2(580.5, -13.5)
+shape = SubResource("RectangleShape2D_a2i5o")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=201107166]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=567215997]
+position = Vector2(1200, 332)
+shape = SubResource("RectangleShape2D_mjnfe")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=324956034]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1415616064]
+position = Vector2(566.5, 686)
+shape = SubResource("RectangleShape2D_fir7u")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
