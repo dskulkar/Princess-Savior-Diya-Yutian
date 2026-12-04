@@ -51,8 +51,17 @@ func _process(delta: float) -> void:
 	var hitbox = get_node_or_null("Wand/MagicHitbox")
 	
 	if particles == null:
-			return
-	
+		particles.restart()
+		Wand_pivot.rotation_degrees = -25.0 * Wand_pivot.scale.x
+		var wand_tween = create_tween()
+		wand_tween.tween_property(Wand_pivot,"rotation_degrees", 0.0, 0.15)
+		animated_sprite.scale = Vector2(1.25, 0.8)
+		var tween = create_tween()
+		tween.tween_property(animated_sprite,"scale", Vector2(1.0,1.0), 0.15)
+			
+		if hitbox !=null:
+					blast_birds_back(hitbox)
+					blast_dragonenemy_back(hitbox)
 	if $Wand.visible and Input.is_key_pressed(KEY_R):
 		particles.emitting = true	
 		if can_blast and hitbox != null:
@@ -91,10 +100,10 @@ func blast_birds_back(hitbox: Area2D)->void:
 				target.queue_free()
 			target.global_position +=away_dir*knockback_distance
 	
-
+	await get_tree().create_timer(0.5).timeout
 	can_blast = true
 
-func _unhandled_input(event: InputEvent)-> void:
+func input(event: InputEvent)-> void:
 	if $Wand.visible and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_R and can_blast:
 			var particles = get_node_or_null("Wand/GPUParticles2D")
