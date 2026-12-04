@@ -24,7 +24,7 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kfubk"]
-size = Vector2(20, 682)
+size = Vector2(20, 717)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a2i5o"]
 size = Vector2(1238, 11)
@@ -151,7 +151,7 @@ offset_bottom = 23.0
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1042720222]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=104306884]
-position = Vector2(-100, 331)
+position = Vector2(-100, 348.5)
 shape = SubResource("RectangleShape2D_kfubk")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=835567800]
@@ -171,6 +171,7 @@ shape = SubResource("RectangleShape2D_mjnfe")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1129874156]
 position = Vector2(517, 695.5)
+scale = Vector2(1.0030695, 1.0164838)
 shape = SubResource("RectangleShape2D_fir7u")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
