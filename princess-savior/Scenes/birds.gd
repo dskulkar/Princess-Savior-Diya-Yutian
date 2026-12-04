@@ -17,7 +17,11 @@ func _physics_process(delta: float)->void:
 			$Sprite2D.flip_h = direction.x <0
 	
 		velocity = direction * speed
-	move_and_slide()
+		
+		move_and_slide()
+		
+	
+	
 #const SPEED = 300.0
 #const JUMP_VELOCITY = -400.0
 
