@@ -1,4 +1,3 @@
-
 extends Node2D
 
 @onready var blue_candle = $BlueCandle
@@ -15,6 +14,9 @@ extends Node2D
 
 var current_candle: int = 0
 var puzzle_open: bool = false
+
+var solved_candles: Array[int] = []
+var exit_unlocked: bool = false
 
 var questions = {
 	1: {
@@ -51,6 +53,9 @@ func open_puzzle(candle_id: int) -> void:
 	if puzzle_open:
 		return
 
+	if candle_id in solved_candles:
+		return
+
 	current_candle = candle_id
 	puzzle_open = true
 
@@ -82,10 +87,18 @@ func check_answer(answer_index: int) -> void:
 			3:
 				purple_candle.light_candle()
 
+		if current_candle not in solved_candles:
+			solved_candles.append(current_candle)
+
 		puzzle_panel.hide()
 		puzzle_open = false
 
 		print("Candle ", current_candle, " solved!")
+		print("Candles solved: ", solved_candles.size(), "/3")
+
+		if solved_candles.size() == 3:
+			exit_unlocked = true
+			print("All riddles solved! Exit unlocked!")
 
 	else:
 		feedback_label.text = "Wrong answer! Try again."
