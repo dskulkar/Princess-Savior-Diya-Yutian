@@ -38,7 +38,15 @@ position = Vector2(100, 341)
 position = Vector2(45, 1.9999973)
 scale = Vector2(0.45312506, 0.47777814)
 
-[node name="CollisionShape2D" parent="princess/Wand/MagicHitbox" parent_id_path=PackedInt32Array(2114977263, 237804341) index="0" unique_id=2109942670]
+[node name="GPUParticles2D" parent="princess/Wand" index="0" unique_id=1147164281]
+position = Vector2(0, -26.756756)
+amount = 100
+explosiveness = 0.11
+
+[node name="MagicHitbox" parent="princess/Wand" index="1" unique_id=237804341]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" parent="princess/Wand/MagicHitbox" index="0" unique_id=2109942670]
 position = Vector2(-11.0344925, -2.0930176)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=84522699]

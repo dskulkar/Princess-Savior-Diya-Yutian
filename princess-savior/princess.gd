@@ -54,15 +54,13 @@ func _process(delta: float) -> void:
 			return
 	
 	if $Wand.visible and Input.is_key_pressed(KEY_R):
-		particles.emitting = true
-		
-
-		
-	if can_blast and hitbox != null:
-		blast_birds_back(hitbox)
-	else:
-		if particles != null:
-			particles.emitting = false
+		particles.emitting = true	
+		if can_blast and hitbox != null:
+			blast_birds_back(hitbox)
+		else:
+			if particles != null:
+				particles.emitting = false
+			
 func blast_dragonenemy_back(hitbox: Area2D)-> void:
 	can_blast = false
 	var targets = hitbox.get_overlapping_bodies() + hitbox.get_overlapping_areas()
