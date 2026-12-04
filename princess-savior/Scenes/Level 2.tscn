@@ -40,8 +40,9 @@ scale = Vector2(0.45312506, 0.47777814)
 
 [node name="GPUParticles2D" parent="princess/Wand" index="0" unique_id=1147164281]
 position = Vector2(0, -26.756756)
-amount = 100
-explosiveness = 0.11
+amount = 50
+one_shot = true
+explosiveness = 0.81
 
 [node name="MagicHitbox" parent="princess/Wand" index="1" unique_id=237804341]
 position = Vector2(0, 0)

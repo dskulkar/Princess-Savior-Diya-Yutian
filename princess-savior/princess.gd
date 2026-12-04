@@ -91,7 +91,7 @@ func blast_birds_back(hitbox: Area2D)->void:
 				target.queue_free()
 			target.global_position +=away_dir*knockback_distance
 	
-	await get_tree().create_timer(0.5).timeout
+
 	can_blast = true
 
 func _unhandled_input(event: InputEvent)-> void:
