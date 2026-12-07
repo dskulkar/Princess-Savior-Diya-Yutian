@@ -312,7 +312,7 @@ shape = SubResource("RectangleShape2D_kfubk")
 [node name="StaticBody2D9" type="StaticBody2D" parent="." unique_id=1784719198]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D9" unique_id=170462885]
-position = Vector2(93.5, 11)
+position = Vector2(94, 10)
 shape = SubResource("RectangleShape2D_a2i5o")
 
 [node name="StaticBody2D10" type="StaticBody2D" parent="." unique_id=51474371]
@@ -324,7 +324,7 @@ shape = SubResource("RectangleShape2D_mjnfe")
 [node name="StaticBody2D11" type="StaticBody2D" parent="." unique_id=1227908462]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D11" unique_id=205055557]
-position = Vector2(-124, 1)
+position = Vector2(-121, 1)
 shape = SubResource("RectangleShape2D_fir7u")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

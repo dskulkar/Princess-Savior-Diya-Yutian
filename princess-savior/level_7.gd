@@ -20,6 +20,10 @@ var flash_tween: Tween
 
 
 func _ready() -> void:
+	modulate.a = 0.0
+	var fade = create_tween()
+	fade.tween_property(self,"modulate:a",1.0,0.5)
+	
 	dragon_sprite.speed_scale = 1.0
 	dragon_sprite.play("fire")
 

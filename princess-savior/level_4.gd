@@ -16,6 +16,10 @@ var exit_unlocked: bool = false
 
 
 func _ready() -> void:
+	modulate.a = 0.0
+	var fade = create_tween()
+	fade.tween_property(self,"modulate:a",1.0,0.5)
+	
 	green_diamond.diamond_collected.connect(_on_diamond_collected)
 	blue_diamond.diamond_collected.connect(_on_diamond_collected)
 	pink_diamond.diamond_collected.connect(_on_diamond_collected)

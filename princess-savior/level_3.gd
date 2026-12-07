@@ -36,6 +36,10 @@ var questions = {
 
 
 func _ready() -> void:
+	modulate.a = 0.0
+	var fade = create_tween()
+	fade.tween_property(self,"modulate:a",1.0,0.5)
+	
 	puzzle_panel.hide()
 
 	blue_candle.candle_interacted.connect(open_puzzle)

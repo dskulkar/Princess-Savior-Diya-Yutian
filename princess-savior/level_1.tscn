@@ -131,6 +131,11 @@ shader_parameter/glow_color = Color(0.3, 0.7, 1, 1)
 shader_parameter/glow_strength = 1.2
 shader_parameter/glow_speed = 2.0
 
+[sub_resource type="Gradient" id="Gradient_27bay"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kfubk"]
+gradient = SubResource("Gradient_27bay")
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_kfubk"]
 radius = 20.059692
 
@@ -181,7 +186,7 @@ scale = Vector2(2.875, 2.671875)
 texture = ExtResource("4_j7kpp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chest" unique_id=207477346]
-position = Vector2(1031, 570.125)
+position = Vector2(1034, 553)
 shape = SubResource("RectangleShape2D_tcxjo")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Chest" unique_id=1723221369]
@@ -193,6 +198,13 @@ position = Vector2(1040, 511.99997)
 scale = Vector2(0.5, 0.47222218)
 texture = ExtResource("5_bjebc")
 script = ExtResource("11_1pe0h")
+
+[node name="PointLight2D" type="PointLight2D" parent="Chest" unique_id=1891314733]
+position = Vector2(927.06256, 431.875)
+scale = Vector2(3.171874, 2.265625)
+color = Color(0.6520177, 0.4309871, 0.9835394, 1)
+texture = SubResource("GradientTexture2D_kfubk")
+offset = Vector2(20, 40)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=575592650]
 position = Vector2(1069, 63)
@@ -281,7 +293,7 @@ shape = SubResource("RectangleShape2D_a2i5o")
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=654560581]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1491112820]
-position = Vector2(582.5, 0)
+position = Vector2(589, -6)
 shape = SubResource("RectangleShape2D_mjnfe")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1373118348]
@@ -292,6 +304,7 @@ scale = Vector2(52.959995, 1)
 shape = SubResource("RectangleShape2D_q7pgi")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=492650004]
+position = Vector2(-8, -9)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1552610794]
 position = Vector2(1191.5, 373.5)
