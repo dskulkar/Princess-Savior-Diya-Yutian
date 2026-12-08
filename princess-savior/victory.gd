@@ -6,6 +6,8 @@ extends Node2D
 @onready var animation_player = $AnimationPlayer
 @onready var confetti: GPUParticles2D = $Confetti
 
+@onready var victory_music: AudioStreamPlayer = $VictoryMusic
+
 @onready var victory_label = $CanvasLayer/VictoryLabel
 @onready var story_label = $CanvasLayer/StoryLabel
 @onready var play_again_button = $CanvasLayer/PlayAgainButton
@@ -22,6 +24,14 @@ func _ready() -> void:
 
 	play_again_button.pressed.connect(_on_play_again_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
+
+	# Stop background music if supported
+	var music_manager = get_node_or_null("/root/MusicManager")
+	if music_manager and music_manager.has_method("stop"):
+		music_manager.stop()
+
+	# Play victory music
+	victory_music.play()
 
 	princess.process_mode = Node.PROCESS_MODE_DISABLED
 	princess_sprite.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -47,12 +57,14 @@ func _ready() -> void:
 
 
 func _on_play_again_pressed() -> void:
+	victory_music.stop()
 	get_tree().change_scene_to_file(
-        "res://opening_cutscene.tscn"
+		"res://opening_cutscene.tscn"
 	)
 
 
 func _on_main_menu_pressed() -> void:
+	victory_music.stop()
 	get_tree().change_scene_to_file(
-       "res://Scenes/Menu.tscn"
+		"res://Scenes/Menu.tscn"
 	)
